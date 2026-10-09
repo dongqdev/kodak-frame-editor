@@ -1,0 +1,9 @@
+services:
+  kodak-frame-editor:
+    build: .
+    image: kodak-frame-editor:local
+    container_name: kodak-frame-editor
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8003:8003"
