@@ -1,0 +1,25 @@
+name = "kodak-frame-editor"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "KODAK_R2"
+bucket_name = "dongq-storage-10"
+
+# 레이트리밋(네이티브 바인딩, IP 기준) — 메인 토큰으로 사용 가능. period는 10 또는 60.
+[[unsafe.bindings]]
+name = "SEND_LIMIT"
+type = "ratelimit"
+namespace_id = "2003"
+simple = { limit = 30, period = 60 }
+
+# vars(비밀 아님): 발신 주소 등은 메일 전송방식 결정 후 설정.
+# 비밀값(RESEND_API_KEY 등)은 `wrangler secret put`으로.
+[vars]
+# sap-haku-web와 동일한 Resend 검증 도메인(dongqdev.com) 발신 주소.
+MAIL_FROM = "noreply@dongqdev.com"
