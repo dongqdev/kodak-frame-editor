@@ -16,3 +16,6 @@ pnpm-lock.yaml
 
 # Git worktrees — 병렬 작업 중인 worktree 체크아웃까지 같이 검사 대상이 되는 걸 방지
 .claude/worktrees/
+
+# Vendored minified libraries — preserve exact bytes
+cf/assets/vendor/
